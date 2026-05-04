@@ -1,0 +1,146 @@
+ktor:
+  application:
+    modules:
+      - kz.idl.ApplicationKt.module
+  deployment:
+    environment: dev
+    port: 8000
+    host: 127.0.0.1
+
+#Open Api Settings
+swagger:
+  title: "Janquier App"
+  description: "Janquier App"
+  enabled: true
+  version: "1.0.0"
+  path: "swagger"
+  openapi_path: "api.json"
+  auth_enabled: true
+  username: "CHANGE_ME"
+  password: "CHANGE_ME"
+
+# Общие настройки БД
+database:
+  jdbcUrl: "jdbc:postgresql://localhost:5432/your_database"
+  username: "your_username"
+  password: "your_password"
+  driverClassName: "org.postgresql.Driver"
+
+#Настройки Hickari Db Pool
+dbPool:
+  # Pool размеры
+  maximumPoolSize: 10
+  minimumIdle: 2
+
+  # Таймауты (в миллисекундах)
+  idleTimeout: 600000        # 10 минут
+  connectionTimeout: 30000   # 30 секунд
+  maxLifetime: 1800000       # 30 минут
+  validationTimeout: 5000    # 5 секунд
+
+  # Дополнительно
+  poolName: "MainHikariPoolBack"
+  autoCommit: true
+  connectionTestQuery: "SELECT 1"
+
+# Flyway использует те же настройки
+flyway:
+  enabled: true
+  locations: "classpath:db/migrations"
+  physicalLocations: "src/main/resources/db/migrations"
+  baselineOnMigrate: true
+  validateOnMigrate: true
+
+# Cors настройки
+cors:
+  allowed_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8000"
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "PATCH"
+    - "DELETE"
+    - "OPTIONS"
+  allowed_headers:
+    - "Authorization"
+    - "Content-Type"
+    - "Accept-Language"
+    - "X-Requested-With"
+  expose_headers:
+    - "Content-Length"
+  allow_credentials: true
+  max_age: 3600
+
+#Безопасность
+jwt:
+  secret: "CHANGE_ME_TO_SECURE_RANDOM_STRING"
+  issuer: "janquier_clean_project"
+  audience: "janquier_clean_project_clients"
+  access_expiration: 3600000
+  refresh_expiration: 2592000000
+
+# Файловый сервис
+storage:
+  useStorage: true
+  uploadDir: "static/upload"
+  accessDir: "static/upload"
+  maxFileSizeMb: 10
+  allowedExtensions:
+    - jpg
+    - jpeg
+    - png
+    - gif
+    - pdf
+    - doc
+    - docx
+    - xls
+    - xlsx
+  forbiddenExtensions:
+    - exe
+    - bat
+    - sh
+    - cmd
+    - ps1
+    - jar
+
+#Sota (внешний API)
+sota:
+  timeout_seconds: 120
+  base_url: "https://sota.id"
+  token_save_minutes: 1400
+  auth_api_url: "/api/auth/token/"
+  auth_username: "your_email@example.com"
+  auth_password: "your_password"
+  kz_country_id: 112
+  country_url: "/api/registers/countries/"
+  tournament_url: "/api/registers/tournaments/"
+  score_tables_url: "/api/public/v1/seasons/{seasonId}/score_table/"
+  score_table_save_minute: 120
+  games_url: "/api/public/v1/games/"
+  games_save_minutes: 120
+  game_players: "/api/public/v1/games/{gameId}/players/"
+  game_players_save_minutes: 120
+  game_teams: "/api/public/v1/games/{gameId}/teams/"
+  game_teams_save_minutes: 120
+  game_lineup: "/api/public/v1/games/{gameId}/pre_game_lineup/"
+  game_lineup_save_minutes: 120
+
+#Официальный сайт kff (внешний API)
+kff:
+  base_url: "https://kff.kz"
+  bearer_token: "CHANGE_ME_TO_VALID_TOKEN"
+  national_leagues: "/api/leagues"
+  national_league_save_minutes: 1440
+  league_future_matches: "/api/leagues/{leagueId}/matches"
+  league_future_matches_save_minutes: 120
+  league_past_matches: "/api/leagues/{leagueId}/past-matches"
+  league_past_matches_save_minutes: 120
+  league_coaches: "/api/leagues/{leagueId}/coaches"
+  league_coaches_save_minutes: 1440
+  league_players: "/api/leagues/{leagueId}/players"
+  league_players_save_minutes: 1440
+  news: "/api/news"
+  news_by_id: "/api/news/{newsId}"
+  timeout_seconds: 120

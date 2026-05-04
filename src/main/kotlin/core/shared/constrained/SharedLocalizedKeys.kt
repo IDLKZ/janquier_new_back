@@ -1,0 +1,41 @@
+package kz.idl.core.shared.constrained
+
+class SharedLocalizedKeys {
+    companion object {
+        const val ErrorBadRequestMessage: String = "error.bad_request"
+        const val SerializationErrorBadRequestMessage: String = "error.bad_request"
+        const val ErrorConflictMessage: String = "error.conflict_exception"
+        const val ErrorForbiddenMessage: String = "error.forbidden_exception"
+        const val ErrorInternalMessage: String = "error.internal_exception"
+        const val ExternalErrorInternalMessage: String = "error.internal_exception"
+        const val ErrorNotFoundMessage: String = "error.not_found_exception"
+        const val ErrorUnauthorizedMessage: String = "error.unauthorized_exception"
+        const val ErrorSotaUnauthorizedMessage: String = "error.sota_unauthorized_exception"
+        const val ErrorValidationdMessage: String = "error.validation_exception"
+
+        const val ValidationFieldRequiredMessage:String = "validation.field_required"
+        const val ValidationFieldMinSizeMessage:String = "validation.min_size"
+        const val ValidationFieldMaxSizeMessage:String = "validation.max_size"
+        const val ValidationFieldPositiveMessage:String = "validation.positive"
+        const val ValidationUniqueValueExistMessage:String = "validation.value_exist"
+        const val ValidationUniqueEmailExistMessage:String = "validation.email_exist"
+        const val ValidationUniquePhoneExistMessage:String = "validation.phone_exist"
+        const val ValidationUniqueUsernameExistMessage:String = "validation.username_exist"
+        const val ValidationPasswordPatternMessage:String = "validation.password_pattern"
+        const val ValidationLoginPatternMessage:String = "validation.login_pattern"
+        const val ValidationEmailFormatMessage:String = "validation.email_format"
+        const val ValidationIinPatternMessage:String = "validation.iin_pattern"
+        const val ValidationPhonePatternMessage:String = "validation.phone_pattern"
+        const val ValidationFieldDateFormatMessage:String = "validation.date_format"
+        const val RegExpDateFormatExp:String = "^\\d{4}-\\d{2}-\\d{2}$"
+        const val FileInvalidExtension: String = "validation.file_invalid_extension"
+        const val FileTooLarge: String = "validation.file_too_large"
+        const val FileNameRequiredFileUpload: String = "validation.file_name_required"
+        const val FileNotFoundInMultipart: String = "validation.file_not_found_in_multipart"
+        const val SubFolderCannotBeEmpty: String = "validation.subfolder_cannot_be_empty"
+        const val RequestInvalidIdErrorMessage: String = "request.invalid_id_in_request"
+        const val RequestInvalidIdsErrorMessage: String = "request.invalid_ids_in_request"
+        const val LoginUserNotFoundMessage: String = "auth.user_not_found"
+        const val PasswordNotVerifiedMessage: String = "auth.password_not_verified"
+    }
+}
