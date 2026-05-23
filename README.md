@@ -71,19 +71,3 @@ src/main/kotlin/
 ```bash
 ./gradlew build
 ```
-Поработаем с RolePermission (для изучения нюансов в Command.md)
-Проверим DTO kotlin/domain/dto
-Затем Автомаппер kotlin/domain/mapper
-Затем Фильтры kotlin/infrastructure/filter
-1.Сначала создадим DbSource и DbSourceImpl
-kotlin/domain/source/db (interface)
-kotlin/infrastructure/source/db  (class impl)
-2.Зарегистируруем в DiModule
-kotlin/core/di/koin/DbSourceDiModule.kt
-3.Создадим UseCase kotlin/domain/use_case
-3.1 Command - Create (проверка чтобы не было схожих roleId permissionId),Delete,BulkCreate (проверка чтобы не было схожих roleId permissionId) BulkDelete
-3.2 Query - GetAll, Paginate, GetById
-3.3 Добавим в Di Module kotlin/core/di/koin/usecase
-4.Создадим Контроллер
-kotlin/presentation/controller
-И зарегаем в kotlin/Routing.kt
